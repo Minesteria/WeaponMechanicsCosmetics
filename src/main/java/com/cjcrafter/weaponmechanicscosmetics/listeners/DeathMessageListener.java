@@ -21,6 +21,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -60,6 +61,11 @@ public class DeathMessageListener implements Listener {
             return;
 
         killMap.remove(event.getEntity());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        killMap.remove(event.getPlayer());
     }
 
     @EventHandler

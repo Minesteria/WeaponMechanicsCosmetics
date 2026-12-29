@@ -15,9 +15,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -153,6 +155,23 @@ public class TimerSpawner implements Listener {
         if (!(event.getEntity() instanceof Player player))
             return;
 
+        cancel(player);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        cancel(event.getPlayer());
+    }
+
+    /**
+     * Cancels every timer, and removes what they were showing.
+     */
+    public void cancelAll() {
+        List.copyOf(tasks.keySet()).forEach(this::cancel);
+        Timer.hideBossBars();
+    }
+
+    private void cancel(Player player) {
         playersReloading.remove(player);
         TimerData task = tasks.remove(player);
         if (task == null)

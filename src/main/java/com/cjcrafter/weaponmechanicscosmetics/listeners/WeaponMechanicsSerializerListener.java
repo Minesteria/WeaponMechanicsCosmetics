@@ -32,7 +32,10 @@ public class WeaponMechanicsSerializerListener implements Listener {
         // Whenever WeaponMechanics reloads, we should also reload
         // WeaponMechanicsCosmetics. TODO Move this to a proper location.
         WeaponMechanics.getInstance().getFoliaScheduler().global().runDelayed(() -> {
-            WeaponMechanicsCosmetics.getInstance().reload();
+            WeaponMechanicsCosmetics.getInstance().reload().whenComplete((ignore, ex) -> {
+                if (ex != null)
+                    WeaponMechanicsCosmetics.getInstance().getDebugger().severe("Failed to reload WeaponMechanicsCosmetics", ex);
+            });
         }, 1L);
     }
 }

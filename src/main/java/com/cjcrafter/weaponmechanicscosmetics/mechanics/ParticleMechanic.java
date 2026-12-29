@@ -165,7 +165,7 @@ public class ParticleMechanic extends Mechanic {
                 options = new Particle.DustOptions(color, size);
             }
 
-            // Takes a color, but stores it in the offset vector.
+            // Takes 1 color
             case ENTITY_EFFECT -> {
                 Color color = data.of("Color").assertExists().serialize(new ColorSerializer()).get();
                 if (data.has("Count"))
@@ -176,9 +176,9 @@ public class ParticleMechanic extends Mechanic {
                 noFade(particle, data);
                 noBlock(particle, data);
 
-                count = OptionalInt.of(0);
-                extra = 1.0;
-                offset = new AnyVectorProvider(false, new ImmutableVector(color.getRed() / 255.0, color.getGreen() / 255.0, color.getBlue() / 255.0));
+                count = OptionalInt.of(1);
+                offset = new AnyVectorProvider(false, new ImmutableVector());
+                options = color;
             }
 
             // Takes an ItemStack
@@ -237,12 +237,27 @@ public class ParticleMechanic extends Mechanic {
             default -> {
                 noVelocity(particle, data);
                 noBlock(particle, data);
-                noColor(particle, data);
                 noFade(particle, data);
+                if (particle.getDataType() == Color.class)
+                    options = data.of("Color").serialize(new ColorSerializer()).orElse(Color.WHITE);
+                else if (particle.getDataType() == Particle.Spell.class)
+                    options = new Particle.Spell(data.of("Color").serialize(new ColorSerializer()).orElse(Color.WHITE), 1.0f);
+                else
+                    noColor(particle, data);
                 if (count.isPresent() && count.getAsInt() == 0)
                     throw data.exception("Count", "Cannot use Count=0 for '" + particle + "'");
                 offset = parseVector(data, "Noise");
             }
+        }
+
+        // Some particles cannot be spawned without their data
+        if (options == null && particle.getDataType() != Void.class) {
+            if (particle.getDataType() == Float.class)
+                options = particle == Particle.DRAGON_BREATH ? 1.0f : 0.0f; // power, or the roll of SCULK_CHARGE
+            else if (particle.getDataType() == Integer.class)
+                options = 0;
+            else
+                throw data.exception("Particle", "'" + particle + "' needs extra data, which is not supported here");
         }
 
         // When the user didn't specify count and the plugin couldn't

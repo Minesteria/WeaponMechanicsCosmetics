@@ -6,6 +6,7 @@
 package com.cjcrafter.weaponmechanicscosmetics.listeners;
 
 import com.cjcrafter.foliascheduler.ServerImplementation;
+import com.cjcrafter.weaponmechanicscosmetics.TemporaryEntities;
 import com.cjcrafter.weaponmechanicscosmetics.WeaponMechanicsCosmetics;
 import me.deecaad.core.compatibility.CompatibilityAPI;
 import me.deecaad.core.compatibility.entity.FakeEntity;
@@ -57,10 +58,11 @@ public class HitMarkerSpawner implements Listener {
         entity.setDisplay(display);
         //entity.setMotion(0, 0.05, 0);
         entity.show();
+        TemporaryEntities.add(entity);
 
         entity.setPosition(pos.getX(), pos.getY() + 1.0, pos.getZ());
 
         ServerImplementation scheduler = WeaponMechanicsCosmetics.getInstance().getFoliaScheduler();
-        scheduler.region(pos).runDelayed(() -> entity.remove(), 20);
+        scheduler.region(pos).runDelayed(() -> TemporaryEntities.remove(entity), 20);
     }
 }

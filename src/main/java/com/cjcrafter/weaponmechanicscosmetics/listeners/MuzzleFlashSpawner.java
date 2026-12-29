@@ -6,6 +6,7 @@
 package com.cjcrafter.weaponmechanicscosmetics.listeners;
 
 import com.cjcrafter.foliascheduler.ServerImplementation;
+import com.cjcrafter.weaponmechanicscosmetics.TemporaryEntities;
 import com.cjcrafter.weaponmechanicscosmetics.WeaponMechanicsCosmetics;
 import me.deecaad.core.compatibility.CompatibilityAPI;
 import me.deecaad.core.compatibility.entity.FakeEntity;
@@ -34,8 +35,9 @@ public class MuzzleFlashSpawner implements Listener {
         FakeEntity entity = CompatibilityAPI.getEntityCompatibility().generateFakeEntity(event.getShooter().getLocation(), light);
         entity.setInvisible(true); // this doesn't actually work for items, even with optifine
         entity.show();
+        TemporaryEntities.add(entity);
 
         ServerImplementation scheduler = WeaponMechanicsCosmetics.getInstance().getFoliaScheduler();
-        scheduler.async().runDelayed(() -> entity.remove(), 1L);
+        scheduler.async().runDelayed(() -> TemporaryEntities.remove(entity), 1L);
     }
 }

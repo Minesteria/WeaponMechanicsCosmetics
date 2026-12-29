@@ -26,6 +26,8 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.text.DecimalFormat;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
@@ -38,6 +40,9 @@ public class Timer implements Serializer<Timer>{
     public static final DecimalFormat ROUND = new DecimalFormat("0.0");
     public static final int DEFAULT_TICK_RATE = 1;
     public static final Title.Times TITLE_TIMES = Title.Times.times(Ticks.duration(0), Ticks.duration(2), Ticks.duration(5));
+
+    // Boss bars that will be hidden in 1 tick
+    private static final Map<BossBar, Player> BOSS_BARS = new ConcurrentHashMap<>();
 
     private boolean showItemCooldown;
     private PlaceholderMessage actionBar;
@@ -131,7 +136,7 @@ public class Timer implements Serializer<Timer>{
 
         // Remove any cooldown if the player still has one (*should*
         // only happen when the event is cancelled).
-        if (weapon != null && player.hasCooldown(weapon.getType())) {
+        if (weapon != null && WeaponMechanicsCosmetics.getInstance().isEnabled() && player.hasCooldown(weapon.getType())) {
             ServerImplementation scheduler = WeaponMechanicsCosmetics.getInstance().getFoliaScheduler();
             scheduler.entity(player).run(() -> player.setCooldown(weapon.getType(), 0));
         }
@@ -171,14 +176,28 @@ public class Timer implements Serializer<Timer>{
         float progress = NumberUtil.clamp01((float) ticks / totalTicks);
         if (bossBar != null) {
             BossBar bossComponent = BossBar.bossBar(bossBar.replaceAndDeserialize(data), progress, color, style);
+            BOSS_BARS.put(bossComponent, player);
             player.showBossBar(bossComponent);
             ServerImplementation scheduler = WeaponMechanicsCosmetics.getInstance().getFoliaScheduler();
-            scheduler.async().runDelayed(() -> player.hideBossBar(bossComponent), 1);
+            scheduler.async().runDelayed(() -> hideBossBar(bossComponent), 1);
         }
 
         // Handle showing experience
         if (showExp)
             sendExp(player, progress);
+    }
+
+    private static void hideBossBar(BossBar bossBar) {
+        Player player = BOSS_BARS.remove(bossBar);
+        if (player != null)
+            player.hideBossBar(bossBar);
+    }
+
+    /**
+     * Hides all boss bars now, instead of waiting for the scheduled tasks.
+     */
+    static void hideBossBars() {
+        BOSS_BARS.keySet().forEach(Timer::hideBossBar);
     }
 
     /**

@@ -29,7 +29,7 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -62,7 +62,7 @@ public class BlockParticleSerializer implements Serializer<BlockParticleSerializ
         World world = projectile.getWorld();
 
         // Handle blacklists
-        if (materialBlacklist.contains(block.getType()) || weaponBlacklist.contains(projectile.getWeaponTitle()))
+        if (materialBlacklist.contains(block.getType().asBlockType()) || weaponBlacklist.contains(projectile.getWeaponTitle()))
             return;
 
         int amount = this.amount;
@@ -75,7 +75,8 @@ public class BlockParticleSerializer implements Serializer<BlockParticleSerializ
                 hitLocation = new Vector(block.getX() + 0.5, block.getY() + 0.5, block.getZ() + 0.5);
             CastData cast = new CastData(projectile.getShooter(), projectile.getWeaponTitle(), projectile.getWeaponStack());
             cast.setTargetLocation(hitLocation.toLocation(world));
-            Quaterniond localRotation = Transform.lookAt(normal, UP);
+            // There is no normal when the block was broken
+            Quaterniond localRotation = normal == null ? null : Transform.lookAt(normal, UP);
             override.display(cast, localRotation);
             return;
         }

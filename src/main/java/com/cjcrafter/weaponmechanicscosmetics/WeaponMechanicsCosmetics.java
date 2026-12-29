@@ -11,6 +11,7 @@ import com.cjcrafter.foliascheduler.util.ReflectionUtil;
 import com.cjcrafter.weaponmechanicscosmetics.listeners.*;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.EventManager;
+import com.github.retrooper.packetevents.event.PacketListenerCommon;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
 import com.cjcrafter.weaponmechanicscosmetics.commands.SkinCommand;
 import com.cjcrafter.weaponmechanicscosmetics.timer.TimerSpawner;
@@ -31,6 +32,7 @@ import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.event.HandlerList;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
@@ -49,6 +51,14 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
     private static WeaponMechanicsCosmetics INSTANCE;
 
     private @NotNull ClassLoader langLoader;
+
+    private final WeaponMechanicsSerializerListener serializerListener = new WeaponMechanicsSerializerListener();
+    private final CrossbowPacketListener poseListener = new CrossbowPacketListener();
+    private PumpkinScopeOverlay pumpkinOverlay;
+    private TimerSpawner timerSpawner;
+    private PacketListenerCommon packetListener;
+    private WeaponSkinListener skinListener;
+    private ProjectileSpawner scriptedSpawner; // the spawner that already has our scripts
 
     public WeaponMechanicsCosmetics() {
         super(Style.style(NamedTextColor.GOLD), Style.style(NamedTextColor.GRAY), 15790);
@@ -106,15 +116,25 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
 
     @Override
     public @NotNull CompletableFuture<Void> handleListeners() {
+        // Reloads can overlap, so make sure to never have 2 sets of listeners
+        removeVisuals();
+        HandlerList.unregisterAll(this);
+
+        pumpkinOverlay = new PumpkinScopeOverlay();
+        timerSpawner = new TimerSpawner();
+        skinListener = new WeaponSkinListener();
+
         PluginManager pm = getServer().getPluginManager();
         pm.registerEvents(new DeathMessageListener(), this);
         pm.registerEvents(new ExplosionEffectSpawner(), this);
         pm.registerEvents(new HitMarkerSpawner(), this);
         pm.registerEvents(new MuzzleFlashSpawner(), this);
-        pm.registerEvents(new PumpkinScopeOverlay(), this);
-        pm.registerEvents(new TimerSpawner(), this);
-        pm.registerEvents(new WeaponMechanicsSerializerListener(), this);
-        pm.registerEvents(new WeaponSkinListener(), this);
+        pm.registerEvents(pumpkinOverlay, this);
+        pm.registerEvents(timerSpawner, this);
+        pm.registerEvents(serializerListener, this);
+        pm.registerEvents(skinListener, this);
+        pm.registerEvents(poseListener, this);
+        poseListener.refreshShooters();
         return super.handleListeners();
     }
 
@@ -123,8 +143,41 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
         debugger.fine("Creating packet listeners");
 
         EventManager em = PacketEvents.getAPI().getEventManager();
-        em.registerListener(new CrossbowPacketListener(this), PacketListenerPriority.NORMAL);
+        packetListener = em.registerListener(poseListener, PacketListenerPriority.NORMAL);
         return super.handlePacketListeners();
+    }
+
+    /**
+     * Called when the plugin is disabled, and also by {@link #reload()}.
+     */
+    @Override
+    public void onDisable() {
+        // This has to happen first, since the tasks which would usually remove
+        // these visuals are about to be cancelled.
+        removeVisuals();
+        super.onDisable();
+
+        if (isEnabled()) {
+            // WeaponMechanics may load its configs while we are still reloading,
+            // in which case our serializers are still needed.
+            getServer().getPluginManager().registerEvents(serializerListener, this);
+        } else if (packetListener != null) {
+            PacketEvents.getAPI().getEventManager().unregisterListener(packetListener);
+            packetListener = null;
+        }
+    }
+
+    /**
+     * Removes everything that clients would otherwise keep seeing.
+     */
+    private void removeVisuals() {
+        if (pumpkinOverlay != null)
+            pumpkinOverlay.removeAll();
+        if (timerSpawner != null)
+            timerSpawner.cancelAll();
+        if (skinListener != null)
+            skinListener.removeAllHands();
+        TemporaryEntities.removeAll();
     }
 
     @Override
@@ -144,7 +197,12 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
     public @NotNull CompletableFuture<TaskImplementation<Void>> reload() {
         return super.reload().thenCompose((ignore) -> {
             ProjectileSpawner spawner = WeaponMechanics.getInstance().getProjectileSpawner();
-            spawner.addScriptManager(new CosmeticsScriptManager(this));
+            // WeaponMechanics uses a new spawner after each reload. If only the
+            // cosmetics were reloaded, then the spawner already has our scripts.
+            if (spawner != scriptedSpawner) {
+                scriptedSpawner = spawner;
+                spawner.addScriptManager(new CosmeticsScriptManager(this));
+            }
             return CompletableFuture.completedFuture(null);
         });
     }

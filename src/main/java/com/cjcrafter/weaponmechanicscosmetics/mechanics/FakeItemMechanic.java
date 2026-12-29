@@ -5,6 +5,7 @@
 
 package com.cjcrafter.weaponmechanicscosmetics.mechanics;
 
+import com.cjcrafter.weaponmechanicscosmetics.TemporaryEntities;
 import com.cjcrafter.weaponmechanicscosmetics.WeaponMechanicsCosmetics;
 import me.deecaad.core.MechanicsCore;
 import me.deecaad.core.compatibility.CompatibilityAPI;
@@ -53,10 +54,11 @@ public class FakeItemMechanic extends Mechanic {
 
         entity.setMotion(velocity.provide(localRotation).multiply(1.0 / 20.0));
         entity.show();
+        TemporaryEntities.add(entity);
 
         // We do not need to consume this task since it only serves to delete
         // the existing entity.
-        WeaponMechanicsCosmetics.getInstance().getFoliaScheduler().region(location).runDelayed(() -> entity.remove(), time);
+        WeaponMechanicsCosmetics.getInstance().getFoliaScheduler().region(location).runDelayed(() -> TemporaryEntities.remove(entity), time);
     }
 
     @Override

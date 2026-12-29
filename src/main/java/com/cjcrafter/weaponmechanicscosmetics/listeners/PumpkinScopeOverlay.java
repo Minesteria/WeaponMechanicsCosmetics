@@ -7,15 +7,13 @@ package com.cjcrafter.weaponmechanicscosmetics.listeners;
 
 import com.cjcrafter.foliascheduler.ServerImplementation;
 import com.cjcrafter.weaponmechanicscosmetics.WeaponMechanicsCosmetics;
+import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
 import me.deecaad.core.MechanicsLogger;
 import me.deecaad.core.compatibility.CompatibilityAPI;
 import me.deecaad.core.file.Configuration;
 import me.deecaad.core.file.serializers.ItemSerializer;
-import me.deecaad.core.utils.Debugger;
 import me.deecaad.weaponmechanics.WeaponMechanics;
 import me.deecaad.weaponmechanics.weapon.weaponevents.WeaponScopeEvent;
-import me.deecaad.weaponmechanics.wrappers.PlayerWrapper;
-import me.deecaad.weaponmechanics.wrappers.ZoomData;
 import org.bukkit.GameMode;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -23,18 +21,22 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PumpkinScopeOverlay implements Listener {
+
+    private static final int HELMET_SLOT = 39;
 
     private final ItemStack survivalPumpkin;
     private final ItemStack creativePumpkin;
 
-    private final Set<Player> injectedPlayers = new HashSet<>();
+    private final Set<Player> injectedPlayers = ConcurrentHashMap.newKeySet();
 
     public PumpkinScopeOverlay() {
         Configuration config = WeaponMechanicsCosmetics.getInstance().getConfiguration();
@@ -59,7 +61,6 @@ public class PumpkinScopeOverlay implements Listener {
             return;
 
         Player player = (Player) event.getEntity();
-        PlayerWrapper wrapper = WeaponMechanics.getInstance().getPlayerWrapper(player);
 
         // When the player is wearing a helmet with durability, the packet
         // will be sent to override the pumpkin_overlay. We can skip these
@@ -67,17 +68,52 @@ public class PumpkinScopeOverlay implements Listener {
         if (player.getInventory().getHelmet() == null)
             return;
 
-        ZoomData main = wrapper.getMainHandData().getZoomData();
-        ZoomData off = wrapper.getOffHandData().getZoomData();
+        resendPumpkin(player);
+    }
+
+    /**
+     * The real helmet is also sent to the client when its durability is changed
+     * by something else (like mending), or when it is replaced.
+     */
+    @EventHandler
+    public void onHelmetChange(PlayerInventorySlotChangeEvent event) {
+        if (event.getSlot() == HELMET_SLOT)
+            resendPumpkin(event.getPlayer());
+    }
+
+    private void resendPumpkin(Player player) {
+        if (!injectedPlayers.contains(player))
+            return;
 
         // 2 ticks are needed, 1 doesn't work
-        if ((main.isZooming() || off.isZooming()) && injectedPlayers.contains(player)) {
-            ServerImplementation scheduler = WeaponMechanicsCosmetics.getInstance().getFoliaScheduler();
-            scheduler.entity(player).runDelayed(() -> {
-                if ((main.isZooming() || off.isZooming()) && injectedPlayers.contains(player))
-                    sendPumpkin(player);
-            }, 2L);
-        }
+        ServerImplementation scheduler = WeaponMechanicsCosmetics.getInstance().getFoliaScheduler();
+        scheduler.entity(player).runDelayed(() -> {
+            if (injectedPlayers.contains(player) && WeaponMechanics.getInstance().getPlayerWrapper(player).isZooming())
+                sendPumpkin(player);
+        }, 2L);
+    }
+
+    @EventHandler (priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onDeath(PlayerDeathEvent event) {
+        removePumpkin(event.getEntity());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        removePumpkin(event.getPlayer());
+    }
+
+    /**
+     * Shows the real helmet to every player that currently has the overlay.
+     */
+    public void removeAll() {
+        injectedPlayers.forEach(this::removePumpkin);
+    }
+
+    private void removePumpkin(Player player) {
+        // The real helmet was never touched, the client just has to see it again
+        if (injectedPlayers.remove(player))
+            CompatibilityAPI.getEntityCompatibility().setSlot(player, EquipmentSlot.HEAD, null);
     }
 
     @EventHandler (priority = EventPriority.MONITOR)
@@ -86,6 +122,19 @@ public class PumpkinScopeOverlay implements Listener {
             return;
 
         Player player = (Player) event.getShooter();
+
+        // When scoping in is cancelled, nothing happens. When scoping out is
+        // cancelled, the player stays scoped (unless it was forced, in which
+        // case WeaponMechanics ignores the cancellation).
+        if (event.isCancelled()) {
+            if (event.getScopeType() == WeaponScopeEvent.ScopeType.OUT && injectedPlayers.contains(player)) {
+                WeaponMechanicsCosmetics.getInstance().getFoliaScheduler().entity(player).run(() -> {
+                    if (!WeaponMechanics.getInstance().getPlayerWrapper(player).isZooming())
+                        removePumpkin(player);
+                });
+            }
+            return;
+        }
 
         // Check to see if we should apply/reapply a pumpkin to the player's
         // head. We don't technically know if the player tried to remove it,
