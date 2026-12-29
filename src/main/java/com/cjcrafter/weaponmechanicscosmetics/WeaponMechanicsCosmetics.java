@@ -25,6 +25,7 @@ import me.deecaad.core.mechanics.defaultmechanics.Mechanic;
 import me.deecaad.core.mechanics.targeters.Targeter;
 import me.deecaad.core.utils.FileUtil;
 import me.deecaad.weaponmechanics.WeaponMechanics;
+import me.deecaad.weaponmechanics.weapon.WeaponHandler;
 import me.deecaad.weaponmechanics.weapon.projectile.ProjectileSpawner;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -59,6 +60,7 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
     private PacketListenerCommon packetListener;
     private WeaponSkinListener skinListener;
     private ProjectileSpawner scriptedSpawner; // the spawner that already has our scripts
+    private WeaponHandler triggerHandler; // the handler that already has our trigger listener
 
     public WeaponMechanicsCosmetics() {
         super(Style.style(NamedTextColor.GOLD), Style.style(NamedTextColor.GRAY), 15790);
@@ -135,6 +137,8 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
         pm.registerEvents(skinListener, this);
         pm.registerEvents(poseListener, this);
         poseListener.refreshShooters();
+        pm.registerEvents(poseListener.getAnimations(), this);
+        poseListener.getAnimations().enable();
         return super.handleListeners();
     }
 
@@ -164,6 +168,7 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
         } else if (packetListener != null) {
             PacketEvents.getAPI().getEventManager().unregisterListener(packetListener);
             packetListener = null;
+            poseListener.getAnimations().restoreInventories();
         }
     }
 
@@ -177,6 +182,7 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
             timerSpawner.cancelAll();
         if (skinListener != null)
             skinListener.removeAllHands();
+        poseListener.getAnimations().disable();
         TemporaryEntities.removeAll();
     }
 
@@ -202,6 +208,12 @@ public class WeaponMechanicsCosmetics extends MechanicsPlugin {
             if (spawner != scriptedSpawner) {
                 scriptedSpawner = spawner;
                 spawner.addScriptManager(new CosmeticsScriptManager(this));
+            }
+
+            WeaponHandler handler = WeaponMechanics.getInstance().getWeaponHandler();
+            if (handler != triggerHandler) {
+                triggerHandler = handler;
+                handler.addTriggerListener(poseListener.getAnimations());
             }
             return CompletableFuture.completedFuture(null);
         });

@@ -6,6 +6,7 @@
 package com.cjcrafter.weaponmechanicscosmetics.listeners;
 
 import com.cjcrafter.weaponmechanicscosmetics.WeaponMechanicsCosmetics;
+import com.cjcrafter.weaponmechanicscosmetics.animation.render.WeaponAnimation;
 import com.cjcrafter.weaponmechanicscosmetics.config.ThirdPersonPose;
 import com.cjcrafter.weaponmechanicscosmetics.config.GeneralCosmeticsValidator;
 import com.cjcrafter.weaponmechanicscosmetics.config.HandValidator;
@@ -28,6 +29,7 @@ public class WeaponMechanicsSerializerListener implements Listener {
         event.addValidators(new HandValidator());
         event.addSerializers(new Trail());
         event.addSerializers(new ThirdPersonPose());
+        event.addSerializers(new WeaponAnimation());
 
         // Whenever WeaponMechanics reloads, we should also reload
         // WeaponMechanicsCosmetics. TODO Move this to a proper location.

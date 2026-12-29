@@ -1,0 +1,42 @@
+{
+  "schema": "gun-runtime-v1",
+  "fixture": true,
+  "itemModel": "test:pistol",
+  "channels": {
+    "body": {"component": "minecraft:custom_model_data", "type": "floats", "index": 1},
+    "slide": {"component": "minecraft:custom_model_data", "type": "floats", "index": 2},
+    "mag": {"component": "minecraft:custom_model_data", "type": "floats", "index": 3},
+    "trigger": {"component": "minecraft:custom_model_data", "type": "floats", "index": 4},
+    "flash": {"component": "minecraft:custom_model_data", "type": "floats", "index": 5},
+    "optic": {"component": "minecraft:custom_model_data", "type": "strings", "index": 0}
+  },
+  "steps": {"slide": 4, "mag": 2, "trigger": 1, "aim": 2, "kick": 2, "reload": 4},
+  "anchors": ["ads_stock", "ads_red_dot"],
+  "reloadClips": ["reload_partial", "reload_empty"],
+  "body": [
+    {"i": 0, "anchor": null, "aim": 0, "kick": 0, "reloadClip": null, "reload": 0},
+    {"i": 1, "anchor": null, "aim": 0, "kick": 1, "reloadClip": null, "reload": 0},
+    {"i": 2, "anchor": null, "aim": 0, "kick": 2, "reloadClip": null, "reload": 0},
+    {"i": 3, "anchor": "ads_stock", "aim": 1, "kick": 0, "reloadClip": null, "reload": 0},
+    {"i": 4, "anchor": "ads_stock", "aim": 2, "kick": 0, "reloadClip": null, "reload": 0},
+    {"i": 5, "anchor": "ads_stock", "aim": 2, "kick": 1, "reloadClip": null, "reload": 0},
+    {"i": 6, "anchor": "ads_red_dot", "aim": 1, "kick": 0, "reloadClip": null, "reload": 0},
+    {"i": 7, "anchor": "ads_red_dot", "aim": 2, "kick": 0, "reloadClip": null, "reload": 0},
+    {"i": 8, "anchor": null, "aim": 0, "kick": 0, "reloadClip": "reload_partial", "reload": 1},
+    {"i": 9, "anchor": null, "aim": 0, "kick": 0, "reloadClip": "reload_partial", "reload": 2},
+    {"i": 10, "anchor": null, "aim": 0, "kick": 0, "reloadClip": "reload_partial", "reload": 3},
+    {"i": 11, "anchor": null, "aim": 0, "kick": 0, "reloadClip": "reload_empty", "reload": 1},
+    {"i": 12, "anchor": null, "aim": 0, "kick": 0, "reloadClip": "reload_empty", "reload": 2},
+    {"i": 13, "anchor": null, "aim": 0, "kick": 0, "reloadClip": "reload_empty", "reload": 3}
+  ],
+  "slots": {
+    "optic": {"index": 0, "attachments": {"Test_Red_Dot": "red_dot"}},
+    "muzzle": {"index": 1, "attachments": {"Test_Suppressor": "suppressor"}}
+  },
+  "opticAnchors": {"stock": "ads_stock", "red_dot": "ads_red_dot"},
+  "tips": {"stock": "tip_stock", "suppressor": "tip_suppressed"},
+  "points": {
+    "tip_stock": {"model": [8, 9, 0], "ownerHip": [0.3, -0.2, 0.8], "ownerAds": {"ads_stock": [0, -0.1, 0.9]}, "observer": [0.4, -0.4, 0.9]},
+    "tip_suppressed": {"model": [8, 9, -4], "ownerHip": [0.3, -0.2, 1], "ownerAds": {}, "observer": [0.4, -0.4, 1.1]}
+  }
+}

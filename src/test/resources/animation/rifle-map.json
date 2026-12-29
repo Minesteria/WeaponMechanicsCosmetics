@@ -1,0 +1,24 @@
+{
+  "schema": "gun-runtime-v1",
+  "fixture": true,
+  "itemModel": "test:rifle",
+  "channels": {
+    "body": {"component": "minecraft:custom_model_data", "type": "floats", "index": 1},
+    "slide": {"component": "minecraft:custom_model_data", "type": "floats", "index": 2},
+    "mag": {"component": "minecraft:custom_model_data", "type": "floats", "index": 3},
+    "trigger": {"component": "minecraft:custom_model_data", "type": "floats", "index": 4},
+    "flash": {"component": "minecraft:custom_model_data", "type": "floats", "index": 5}
+  },
+  "steps": {"slide": 2, "mag": 1, "trigger": 0, "aim": 1, "kick": 1, "reload": 0},
+  "anchors": ["ads_stock"],
+  "reloadClips": [],
+  "body": [
+    {"i": 0, "anchor": null, "aim": 0, "kick": 0, "reloadClip": null, "reload": 0},
+    {"i": 1, "anchor": null, "aim": 0, "kick": 1, "reloadClip": null, "reload": 0},
+    {"i": 2, "anchor": "ads_stock", "aim": 1, "kick": 0, "reloadClip": null, "reload": 0}
+  ],
+  "slots": {},
+  "opticAnchors": {"stock": "ads_stock"},
+  "tips": {},
+  "points": {}
+}

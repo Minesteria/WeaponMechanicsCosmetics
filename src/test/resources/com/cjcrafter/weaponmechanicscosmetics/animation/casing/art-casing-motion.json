@@ -1,0 +1,293 @@
+{
+ "schema": "g19-casing-motion-v1",
+ "source": "source/G19_Gen6_Fixed.bbmodel, clips preview__fire_*",
+ "itemModel": "g19:casing",
+ "units": {
+  "length": "source units (Blockbench)",
+  "blocksPerSourceUnit": {
+   "thirdPersonInHand": 0.015625,
+   "firstPersonView": 0.02
+  },
+  "time": "ms from accepted shot",
+  "angle": "degrees",
+  "linearVelocity": "source units per second",
+  "angularVelocity": "radians per second, rotation vector in the release frame"
+ },
+ "frame": {
+  "name": "release",
+  "origin": "fx_eject at releaseMs",
+  "axes": "+X own right, +Y up, -Z forward of the unkicked gun. The 0.65 degree iron-sight tilt is not applied to the arc",
+  "originSource": [
+   3,
+   30.2,
+   -1.6
+  ],
+  "capture": "capture this frame once at releaseMs, then let the casing move independently of the gun"
+ },
+ "releaseMs": 40,
+ "referenceEndMs": 200,
+ "stepMs": 20,
+ "portToFirstSample": [
+  2.2,
+  1.2,
+  0
+ ],
+ "samples": [
+  {
+   "tMs": 40,
+   "sinceReleaseMs": 0,
+   "translation": [
+    2.2,
+    1.2,
+    0
+   ],
+   "eulerDegreesZYX": [
+    0,
+    0,
+    0
+   ],
+   "quaternion": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "tMs": 60,
+   "sinceReleaseMs": 20,
+   "translation": [
+    5.2,
+    2.3094,
+    0.4688
+   ],
+   "eulerDegreesZYX": [
+    8.75,
+    23.75,
+    37.5
+   ],
+   "quaternion": [
+    0.00474,
+    0.21828,
+    0.29878,
+    0.92901
+   ]
+  },
+  {
+   "tMs": 80,
+   "sinceReleaseMs": 40,
+   "translation": [
+    8.2,
+    2.8875,
+    1.125
+   ],
+   "eulerDegreesZYX": [
+    17.5,
+    47.5,
+    75
+   ],
+   "quaternion": [
+    -0.13186,
+    0.40057,
+    0.50211,
+    0.75501
+   ]
+  },
+  {
+   "tMs": 100,
+   "sinceReleaseMs": 60,
+   "translation": [
+    11.2,
+    2.9344,
+    1.9688
+   ],
+   "eulerDegreesZYX": [
+    26.25,
+    71.25,
+    112.5
+   ],
+   "quaternion": [
+    -0.36911,
+    0.46862,
+    0.58472,
+    0.54977
+   ]
+  },
+  {
+   "tMs": 120,
+   "sinceReleaseMs": 80,
+   "translation": [
+    14.2,
+    2.45,
+    3
+   ],
+   "eulerDegreesZYX": [
+    35,
+    95,
+    150
+   ],
+   "quaternion": [
+    -0.62661,
+    0.37822,
+    0.56499,
+    0.38091
+   ]
+  },
+  {
+   "tMs": 140,
+   "sinceReleaseMs": 100,
+   "translation": [
+    17.2,
+    1.4344,
+    4.2188
+   ],
+   "eulerDegreesZYX": [
+    43.75,
+    118.75,
+    187.5
+   ],
+   "quaternion": [
+    -0.80927,
+    0.13717,
+    0.4927,
+    0.28901
+   ]
+  },
+  {
+   "tMs": 160,
+   "sinceReleaseMs": 120,
+   "translation": [
+    20.2,
+    -0.1125,
+    5.625
+   ],
+   "eulerDegreesZYX": [
+    52.5,
+    142.5,
+    225
+   ],
+   "quaternion": [
+    -0.83903,
+    -0.19366,
+    0.42662,
+    0.27661
+   ]
+  },
+  {
+   "tMs": 180,
+   "sinceReleaseMs": 140,
+   "translation": [
+    23.2,
+    -2.1906,
+    7.2188
+   ],
+   "eulerDegreesZYX": [
+    61.25,
+    166.25,
+    262.5
+   ],
+   "quaternion": [
+    -0.68253,
+    -0.51745,
+    0.41091,
+    0.31233
+   ]
+  },
+  {
+   "tMs": 200,
+   "sinceReleaseMs": 160,
+   "translation": [
+    26.2,
+    -4.8,
+    9
+   ],
+   "eulerDegreesZYX": [
+    70,
+    190,
+    300
+   ],
+   "quaternion": [
+    -0.36472,
+    -0.7317,
+    0.45914,
+    0.34753
+   ]
+  }
+ ],
+ "rotationNote": "eulerDegreesZYX is unwrapped: R = Rz * Ry * Rx. Quaternions are sign-continuous x,y,z,w",
+ "release": {
+  "linearVelocity": [
+   150,
+   55.47,
+   23.44
+  ],
+  "angularVelocity": [
+   0.48529,
+   22.36014,
+   30.60564
+  ]
+ },
+ "continuation": {
+  "linearVelocity": [
+   150,
+   -130.47,
+   89.06
+  ],
+  "angularVelocity": [
+   19.11797,
+   11.77749,
+   31.93292
+  ],
+  "spinAxis": [
+   0.48973,
+   0.3017,
+   0.81801
+  ],
+  "note": "start free flight from the last sample with these values"
+ },
+ "authoredArc": {
+  "constantAccelerationSource": [
+   0,
+   -1328.25,
+   468.5
+  ],
+  "note": "measured from the first three samples; runtime gravity is separate"
+ },
+ "mesh": {
+  "pivot": "geometric centre",
+  "longAxis": "Z",
+  "mouth": "-Z",
+  "length": 4.67,
+  "radius": 1.22004,
+  "collisionRadius": 1.22004,
+  "collisionShape": "capsule along Z or sphere of collisionRadius",
+  "boundsSource": [
+   [
+    -1.22004,
+    -1.22004,
+    -2.34
+   ],
+   [
+    1.22004,
+    1.22004,
+    2.33
+   ]
+  ]
+ },
+ "verification": {
+  "clips": [
+   "fire_hip",
+   "fire_hip_empty_hold",
+   "fire_ads",
+   "fire_ads__red_dot",
+   "fire_ads__ring_sight",
+   "fire_ads_empty_hold",
+   "fire_ads_empty_hold__red_dot",
+   "fire_ads_empty_hold__ring_sight"
+  ],
+  "samplesPerClip": 9,
+  "largestDifferenceBetweenClips": 0.00008,
+  "largestDifferenceFromSuppliedRig": 0,
+  "previewEndsHidden": true
+ }
+}

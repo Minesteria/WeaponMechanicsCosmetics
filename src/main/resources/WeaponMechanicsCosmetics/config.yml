@@ -108,6 +108,27 @@ Break_Particles:
   Weapon_Blacklist: []
 
 
+# Animated weapons (see animation-template.yml for the options of each weapon).
+#
+# The hand is always drawn with a FOV of 70, but smoke, sparks, and casings use
+# the FOV from the video settings. The server cannot know that setting, so use
+# the FOV that most of your players have. Players with another FOV see these
+# effects slightly next to the muzzle. Scope zoom is already accounted for.
+Weapon_Animations:
+  Base_FOV: 70
+
+  # Use true to leave out muzzle flashes, sparks, and the beams of lights, and to
+  # use less smoke. This is for everybody, since clients cannot tell the server
+  # that they are sensitive to flashing.
+  Reduced_Effects: false
+
+  # How many ejected casings can exist at the same time. When there are too many,
+  # the casing which is the farthest from its viewers disappears first.
+  Casings:
+    Max_Per_Shooter: 24
+    Max_Per_Viewer: 64
+    Max_Total: 256 # 0 turns casings off
+
 # This is the "fake pumpkin" shown to players when they are in survival
 # In older versions <1.12, use PUMPKIN instead of CARVED_PUMPKIN
 Survival_Pumpkin:

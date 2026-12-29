@@ -8,6 +8,7 @@ package com.cjcrafter.weaponmechanicscosmetics.listeners;
 import com.cjcrafter.foliascheduler.ServerImplementation;
 import com.cjcrafter.weaponmechanicscosmetics.TemporaryEntities;
 import com.cjcrafter.weaponmechanicscosmetics.WeaponMechanicsCosmetics;
+import com.cjcrafter.weaponmechanicscosmetics.animation.render.WeaponAnimation;
 import me.deecaad.core.compatibility.CompatibilityAPI;
 import me.deecaad.core.compatibility.entity.FakeEntity;
 import me.deecaad.core.file.Configuration;
@@ -30,6 +31,8 @@ public class MuzzleFlashSpawner implements Listener {
     public void onShoot(WeaponShootEvent event) {
         Configuration config = WeaponMechanics.getInstance().getWeaponConfigurations();
         if (!config.getBoolean(event.getWeaponTitle() + ".Cosmetics.Muzzle_Flash"))
+            return;
+        if (WeaponAnimation.find(event.getWeaponTitle()) != null) // has its own muzzle flash
             return;
 
         FakeEntity entity = CompatibilityAPI.getEntityCompatibility().generateFakeEntity(event.getShooter().getLocation(), light);

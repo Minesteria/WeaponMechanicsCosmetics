@@ -43,6 +43,8 @@ paperPluginYaml {
         server("MechanicsCore", required = true, load = PaperPluginYaml.Load.BEFORE)
         server("WeaponMechanics", required = true, load = PaperPluginYaml.Load.BEFORE)
         server("VivecraftSpigot", required = false)
+        server("ItemsAdder", required = false, load = PaperPluginYaml.Load.BEFORE)
+        server("ModelEngine", required = false, load = PaperPluginYaml.Load.BEFORE)
     }
 }
 
@@ -66,12 +68,18 @@ repositories {
     mavenCentral()
     maven(url = "https://repo.papermc.io/repository/maven-public/") // Paper
     maven(url = "https://repo.codemc.io/repository/maven-releases/") // PacketEvents
+    maven(url = "https://mvn.lumine.io/repository/maven-public/") { // ModelEngine
+        content { includeGroup("com.ticxo.modelengine") }
+    }
 }
 
 dependencies {
     compileOnly("org.jetbrains:annotations:26.1.0")
 
     compileOnly("io.papermc.paper:paper-api:26.3.build.278-stable")
+    compileOnly("org.joml:joml") {
+        version { strictly("1.10.9") } // the version that the server provides
+    }
 
     compileOnly("com.cjcrafter:mechanicscore:$mechanicsCoreVersion")
     compileOnly("com.cjcrafter:weaponmechanics:$weaponMechanicsVersion")
@@ -81,11 +89,14 @@ dependencies {
     compileOnly("com.cjcrafter:foliascheduler:0.8.0")
     compileOnly("dev.jorel:commandapi-paper-core:12.1.0")
     compileOnly("org.bstats:bstats-bukkit:3.1.0")
+    compileOnly("beer.devs:itemsadder-api:4.0.17")
+    compileOnly("com.ticxo.modelengine:ModelEngine:R4.1.1")
 
     implementation("org.mariuszgromada.math:MathParser.org-mXparser:5.2.1")
 
     testImplementation(platform("org.junit:junit-bom:6.1.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("io.netty:netty-transport:4.2.16.Final") // the server provides netty at runtime
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

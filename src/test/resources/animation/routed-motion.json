@@ -1,0 +1,21 @@
+{
+  "schema": "gun-motion-v1",
+  "clips": {
+    "ads_in": {"ticks":5,"channels":{"aim":[[0,0],[1,1]]}},
+    "ads_out": {"ticks":4,"channels":{"aim":[[0,1],[0.5,0.4],[1,0]]}},
+    "ads_in__red_dot": {"ticks":5,"channels":{"aim":[[0,0],[0.5,0.7],[1,1]]}},
+    "ads_out__red_dot": {"ticks":4,"channels":{"aim":[[0,1],[0.5,0.4],[1,0]]}},
+    "ads_in__ring_sight": {"ticks":5,"channels":{"aim":[[0,0],[0.5,0.7],[1,1]]}},
+    "ads_out__ring_sight": {"ticks":4,"channels":{"aim":[[0,1],[0.5,0.4],[1,0]]}},
+    "fire_hip": {"ticks":4,"channels":{"kick":[[0,0.5],[0.25,1],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[0.75,0],[1,0]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_hip_empty_hold": {"ticks":4,"channels":{"kick":[[0,0.5],[0.25,1],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[1,1]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_ads": {"ticks":4,"channels":{"kick":[[0,0.4],[0.25,0.8],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[0.75,0],[1,0]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_ads_empty_hold": {"ticks":4,"channels":{"kick":[[0,0.4],[0.25,0.8],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[1,1]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_ads__red_dot": {"ticks":4,"channels":{"kick":[[0,0.3],[0.25,0.6],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[0.75,0],[1,0]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_ads_empty_hold__red_dot": {"ticks":4,"channels":{"kick":[[0,0.3],[0.25,0.6],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[1,1]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_ads__ring_sight": {"ticks":4,"channels":{"kick":[[0,0.2],[0.25,0.4],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[0.75,0],[1,0]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "fire_ads_empty_hold__ring_sight": {"ticks":4,"channels":{"kick":[[0,0.2],[0.25,0.4],[0.75,-0.15],[1,0]],"slide":[[0,0.6],[0.25,1],[1,1]],"trigger":[[0,1],[0.25,1],[0.75,0]],"casing":[[0,0],[0.2,0],[1,1]]},"cues":[{"t":0,"name":"shot"},{"t":0.2,"name":"case_eject"}]},
+    "reload_partial": {"ticks":32,"channels":{"reload":[[0,0],[1,1]]},"cues":[{"t":0.17,"name":"mag_out"},{"t":0.79,"name":"mag_seat"}],"phases":{"body":[0,1]}},
+    "reload_empty": {"ticks":38,"channels":{"reload":[[0,0],[0.078947,0],[0.921053,1],[1,1]],"slide":[[0,0],[0.078947,1],[0.94,1],[0.984211,0],[1,0]]},"cues":[{"t":0.039474,"name":"slide_open"},{"t":0.222105,"name":"mag_out"},{"t":0.744211,"name":"mag_seat"},{"t":0.984211,"name":"slide_close"}],"phases":{"open":[0,0.078947],"body":[0.078947,0.921053],"close":[0.921053,1]}}
+  }
+}

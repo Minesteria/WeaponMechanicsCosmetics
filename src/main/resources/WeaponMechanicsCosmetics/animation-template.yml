@@ -1,0 +1,147 @@
+# This file is only an example, and it is never loaded. Copy the "Animation"
+# section to a weapon in the WeaponMechanics/weapons folder, and use /wm reload.
+#
+# The resource pack of the weapon has to be made for this. It comes with a
+# runtime-map.json file, which describes the poses in the pack, and a motion.json
+# file, which describes how the weapon moves. Put both in this plugin's folder.
+# If one of them is missing or invalid, then the console tells you why. After a
+# reload, the weapon keeps the animations it had before. If it had none, then only
+# the animations of that weapon are disabled.
+#
+# Animations are only visual. Damage, ammo, recoil, spread, and durations always
+# come from WeaponMechanics. The real items are never changed.
+
+My_Weapon:
+  Cosmetics:
+    Animation:
+
+      # Weapons are not animated by default. When true, "Cosmetics.Muzzle_Flash"
+      # is ignored for this weapon.
+      Enabled: false
+
+      # Relative to plugins/WeaponMechanicsCosmetics
+      Runtime_Map: gunpack/My_Weapon/runtime-map.json
+      Motion: gunpack/My_Weapon/motion.json
+
+      # Ticks to start and stop aiming, and for the movement of each shot. Use 0
+      # to use the durations from the motion file.
+      Aim_In_Ticks: 5
+      Aim_Out_Ticks: 4
+      Fire_Ticks: 0
+
+      # How much each shot moves the weapon, and the limit during automatic fire.
+      # 0.0 -> no movement, 1.0 -> the strongest pose in the resource pack
+      Kick_Per_Shot: 0.6
+      Max_Kick: 1.0
+
+      # Keep the slide/bolt open after the last shot?
+      Open_On_Empty: true
+
+      # The parts that this weapon has. Leave out the parts that don't move.
+      # Choose from: SLIDE, BOLT, TRIGGER, CASING, MAGAZINE
+      Roles:
+        - SLIDE
+        - TRIGGER
+        - CASING
+        - MAGAZINE
+
+      # Which clip of the motion file is used for each action. Everything here is
+      # optional, and the values below are the defaults. Optics can have their own
+      # clips, using the title of the attachment. Unknown names are an error.
+      Clips:
+        Optics:
+          stock:
+            Enter: ads_in
+            Exit: ads_out
+            Shot: fire_ads
+            Last: fire_ads_empty_hold
+          #My_Red_Dot:
+          #  Enter: ads_in__red_dot
+          #  Exit: ads_out__red_dot
+          #  Shot: fire_ads__red_dot
+          #  Last: fire_ads_empty_hold__red_dot
+        Hip:
+          Shot: fire_hip
+          Last: fire_hip_empty_hold
+        Reload:
+          Partial: reload_partial
+          Empty: reload_empty
+
+      # Observers further away than this only see the weapon when it stops moving
+      View_Distance: 48
+
+      # Remove this section to not eject casings. They only exist on clients, and
+      # bounce off blocks. A casing in the weapon's own model is not used then.
+      # Mistakes in here only turn off the casings of this weapon.
+      Casing:
+        Item:
+          Type: GOLD_NUGGET
+        Lifetime_Ticks: 30
+        View_Distance: 16
+
+      # The effects for each muzzle in the runtime map, using the title of the
+      # attachment. "stock" is used without a muzzle attachment. Smoke and Sparks
+      # are particle counts, up to 16.
+      #
+      # Type is STOCK, FLASH_HIDER, or SUPPRESSOR. Without it, the type depends on
+      # the name of the muzzle.
+      #
+      # Some resource packs have the flash in the weapon model. If not, then use
+      # "Flash_Item_Models" for a list of item models, like "my_pack:flash_0". Each
+      # shot shows one of them for 1 tick. There is never more than 1 flash.
+      #
+      # Report has the mechanics for the sound of the shot. It is used once per
+      # shot, no matter how many projectiles there are. Remove the sound from
+      # Shoot.Mechanics, or you will hear it twice.
+      Muzzles:
+        stock:
+          Flash: true
+          Flash_Scale: 1.0
+          Smoke: 3
+          Sparks: 4
+          Report:
+            - "Sound{sound=ENTITY_GENERIC_EXPLODE, volume=4, pitch=1.8, noise=0.05}"
+
+        # Flash hiders never have sparks, and have at most 2 smoke particles. The
+        # resource pack makes their flash small and dim
+        flash_hider:
+          Type: FLASH_HIDER
+          Flash: true
+          Flash_Scale: 1.0
+          Smoke: 1
+          Report:
+            - "Sound{sound=ENTITY_GENERIC_EXPLODE, volume=4, pitch=1.8, noise=0.05}"
+
+        # Suppressors never have a flash or sparks, and at most 1 smoke particle
+        suppressor:
+          Type: SUPPRESSOR
+          Flash: false
+          Smoke: 1
+          Report:
+            - "Sound{sound=ENTITY_GENERIC_EXPLODE, volume=0.6, pitch=2.0, noise=0.05}"
+
+      # Optional sounds of moving parts while reloading, for the cues mag_out,
+      # mag_seat, and slide_close. Shots don't use these, since the report already
+      # contains the sound of the slide. Distance is in blocks.
+      Foley:
+        mag_out:
+          Sound: minecraft:block.chain.place
+          Volume: 0.35
+          Pitch: 1.1
+          Pitch_Variation: 0.05
+          Distance: 12
+          Cooldown_Ticks: 2
+
+      # How to turn a light or laser attachment on and off. Without a Trigger
+      # there is no control. WeaponMechanics checks this trigger last, so if the
+      # weapon already uses the same trigger for something else, that one wins.
+      # It is reset to Default_On whenever the weapon is put away.
+      # SWAP_HANDS also needs "Info.Cancel.Swap_Hands: true", or the hands are swapped.
+      #
+      # Lights don't illuminate the world, and lasers don't help with aiming.
+      #Rail_Device:
+      #  Default_On: false
+      #  Trigger:
+      #    Main_Hand: SWAP_HANDS
+      #    Circumstance:
+      #      Sneaking: REQUIRED

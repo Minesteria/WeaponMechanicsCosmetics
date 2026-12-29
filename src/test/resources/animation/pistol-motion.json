@@ -1,0 +1,60 @@
+{
+  "schema": "gun-motion-v1",
+  "clips": {
+    "ads_in": {"ticks": 5, "channels": {}, "cues": []},
+    "ads_out": {"ticks": 4, "channels": {}, "cues": []},
+    "fire_hip": {
+      "ticks": 4,
+      "channels": {
+        "kick": [[0, 0], [0.25, 1], [1, 0]],
+        "slide": [[0, 0], [0.25, 1], [0.75, 0]],
+        "trigger": [[0, 1], [0.5, 0]]
+      },
+      "cues": [{"t": 0, "name": "shot"}, {"t": 0.25, "name": "case_eject"}]
+    },
+    "fire_ads": {
+      "ticks": 4,
+      "channels": {
+        "kick": [[0, 0], [0.25, 0.5], [1, 0]],
+        "slide": [[0, 0], [0.25, 1], [0.75, 0]],
+        "trigger": [[0, 1], [0.5, 0]]
+      },
+      "cues": [{"t": 0, "name": "shot"}, {"t": 0.25, "name": "case_eject"}]
+    },
+    "fire_hip_empty_hold": {
+      "ticks": 4,
+      "channels": {
+        "kick": [[0, 0], [0.25, 1], [1, 0]],
+        "slide": [[0, 0], [0.25, 1], [0.5, 0.9], [1, 0.9]],
+        "trigger": [[0, 1], [0.5, 0]]
+      },
+      "cues": [{"t": 0, "name": "shot"}, {"t": 0.25, "name": "case_eject"}]
+    },
+    "reload_partial": {
+      "ticks": 40,
+      "channels": {
+        "reload": [[0, 0], [1, 1]],
+        "mag": [[0.2, 0], [0.3, 1], [0.6, 1], [0.7, 0]]
+      },
+      "cues": [{"t": 0.3, "name": "mag_out"}, {"t": 0.7, "name": "mag_in"}],
+      "phases": {"open": [0, 0.1], "body": [0.1, 0.8], "close": [0.8, 1]}
+    },
+    "reload_empty": {
+      "ticks": 40,
+      "channels": {
+        "reload": [[0, 0], [1, 1]],
+        "slide": [[0, 0], [0.05, 1], [0.9, 1], [0.95, 0]],
+        "mag": [[0.2, 0], [0.3, 1], [0.6, 1], [0.7, 0]]
+      },
+      "cues": [
+        {"t": 0.05, "name": "slide_open"},
+        {"t": 0.3, "name": "mag_out"},
+        {"t": 0.7, "name": "mag_in"},
+        {"t": 0.8, "name": "grip"},
+        {"t": 0.9, "name": "slide_release"},
+        {"t": 1, "name": "ready"}
+      ],
+      "phases": {"open": [0, 0.1], "body": [0.1, 0.8], "close": [0.8, 1]}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "gun-motion-v1",
+  "clips": {
+    "fire_hip": {
+      "ticks": 2,
+      "channels": {
+        "kick": [[0, 0], [0.5, 1], [1, 0]],
+        "slide": [[0, 0], [0.5, 1], [1, 0]],
+        "trigger": [[0, 1], [1, 0]]
+      },
+      "cues": [{"t": 0, "name": "shot"}, {"t": 0, "name": "trigger_click"}]
+    },
+    "reload_empty": {
+      "ticks": 20,
+      "channels": {
+        "slide": [[0, 0], [0.2, 1], [0.8, 1], [1, 0]],
+        "mag": [[0.2, 0], [0.4, 1], [0.6, 1], [0.8, 0]]
+      },
+      "cues": [{"t": 0.4, "name": "mag_out"}, {"t": 0.8, "name": "bolt_release"}],
+      "phases": {"open": [0, 0.2], "body": [0.2, 0.8], "close": [0.8, 1]}
+    }
+  }
+}

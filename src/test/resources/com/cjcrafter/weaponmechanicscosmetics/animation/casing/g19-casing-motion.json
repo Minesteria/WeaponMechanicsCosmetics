@@ -1,0 +1,234 @@
+{
+  "schema": "gun-casing-v1",
+  "fixture": false,
+  "standIn": false,
+  "source": "g19-art-v2, handoff SHA-256 617c881cd066cdb9ed2e607e428076cf97ac733236440a95ff1feefe16a8dc9f",
+  "weapon": "G19_Gen6",
+  "model": "g19:casing",
+  "anchor": "fx_eject",
+  "scale": 0.46875,
+  "ownerScale": 0.64,
+  "samples": [
+    {
+      "ms": 40,
+      "position": [
+        0.032227,
+        0.017578,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "ms": 60,
+      "position": [
+        0.076172,
+        0.033829,
+        0.006867
+      ],
+      "rotation": [
+        8.75,
+        23.75,
+        37.5
+      ]
+    },
+    {
+      "ms": 80,
+      "position": [
+        0.120117,
+        0.042297,
+        0.016479
+      ],
+      "rotation": [
+        17.5,
+        47.5,
+        75
+      ]
+    },
+    {
+      "ms": 100,
+      "position": [
+        0.164062,
+        0.042984,
+        0.02884
+      ],
+      "rotation": [
+        26.25,
+        71.25,
+        112.5
+      ]
+    },
+    {
+      "ms": 120,
+      "position": [
+        0.208008,
+        0.035889,
+        0.043945
+      ],
+      "rotation": [
+        35,
+        95,
+        150
+      ]
+    },
+    {
+      "ms": 140,
+      "position": [
+        0.251953,
+        0.021012,
+        0.061799
+      ],
+      "rotation": [
+        43.75,
+        118.75,
+        187.5
+      ]
+    },
+    {
+      "ms": 160,
+      "position": [
+        0.295898,
+        -0.001648,
+        0.082397
+      ],
+      "rotation": [
+        52.5,
+        142.5,
+        225
+      ]
+    },
+    {
+      "ms": 180,
+      "position": [
+        0.339844,
+        -0.032089,
+        0.105744
+      ],
+      "rotation": [
+        61.25,
+        166.25,
+        262.5
+      ]
+    },
+    {
+      "ms": 200,
+      "position": [
+        0.383789,
+        -0.070312,
+        0.131836
+      ],
+      "rotation": [
+        70,
+        190,
+        300
+      ]
+    }
+  ],
+  "release": {
+    "velocity": [
+      2.197266,
+      1.007117,
+      0.274731
+    ],
+    "angularVelocity": [
+      437.5,
+      1187.5,
+      1875
+    ]
+  },
+  "end": {
+    "velocity": [
+      2.197266,
+      -2.10575,
+      1.373218
+    ],
+    "angularVelocity": [
+      812.978471,
+      966.879983,
+      1950.971078
+    ]
+  },
+  "acceleration": [
+    0,
+    -19.456787,
+    6.862793
+  ],
+  "radius": 0.017872,
+  "length": 0.068408,
+  "art": {
+    "units": {
+      "length": "source units (Blockbench)",
+      "blocksPerSourceUnit": {
+        "thirdPersonInHand": 0.015625,
+        "firstPersonView": 0.02
+      },
+      "time": "ms from accepted shot",
+      "angle": "degrees",
+      "linearVelocity": "source units per second",
+      "angularVelocity": "radians per second, rotation vector in the release frame"
+    },
+    "release": {
+      "linearVelocity": [
+        150,
+        55.47,
+        23.44
+      ],
+      "angularVelocity": [
+        0.48529,
+        22.36014,
+        30.60564
+      ]
+    },
+    "continuation": {
+      "linearVelocity": [
+        150,
+        -130.47,
+        89.06
+      ],
+      "angularVelocity": [
+        19.11797,
+        11.77749,
+        31.93292
+      ],
+      "spinAxis": [
+        0.48973,
+        0.3017,
+        0.81801
+      ],
+      "note": "start free flight from the last sample with these values"
+    },
+    "authoredArc": {
+      "constantAccelerationSource": [
+        0,
+        -1328.25,
+        468.5
+      ],
+      "note": "measured from the first three samples; runtime gravity is separate"
+    },
+    "mesh": {
+      "pivot": "geometric centre",
+      "longAxis": "Z",
+      "mouth": "-Z",
+      "length": 4.67,
+      "radius": 1.22004,
+      "collisionRadius": 1.22004,
+      "collisionShape": "capsule along Z or sphere of collisionRadius",
+      "boundsSource": [
+        [
+          -1.22004,
+          -1.22004,
+          -2.34
+        ],
+        [
+          1.22004,
+          1.22004,
+          2.33
+        ]
+      ]
+    }
+  },
+  "units": "position: m from the anchor at release, scale applied, first offset included. rotation: degrees, R=Rz*Ry*Rx, unwrapped. velocity m/s, acceleration m/s^2, angularVelocity deg/s as a vector in gun axes. ms after the shot. Axes: x right, y up, z back. scale is the size in the third-person gun, ownerScale in the first-person gun."
+}
